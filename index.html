@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FREE FIRE TOP UP CENTRE | Diamond Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a1f2e; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #ff5e7c; border-radius: 10px; }
+
+        /* Animated Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #FFB800, #FF3D6C, #A020F0);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Login Page */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at 30% 40%, #0e1322, #010101);
+            padding: 20px;
+        }
+        .login-card {
+            background: rgba(15, 20, 32, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 1px solid rgba(255, 80, 120, 0.5);
+            box-shadow: 0 25px 45px rgba(255, 50, 100, 0.25), 0 0 0 1px rgba(255, 100, 150, 0.2);
+            transition: 0.3s;
+        }
+        .login-card h1 {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .login-card input {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 12px 0;
+            background: #0c1020;
+            border: 1.5px solid #2a2f45;
+            border-radius: 60px;
+            color: white;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        .login-card input:focus {
+            border-color: #ff4d6d;
+            outline: none;
+            box-shadow: 0 0 12px rgba(255, 77, 109, 0.4);
+        }
+        .login-card button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(95deg, #ff416c, #ff4b2b);
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            color: white;
+            transition: 0.2s;
+            margin-top: 10px;
+            box-shadow: 0 4px 14px rgba(255, 65, 108, 0.4);
+        }
+        .login-card button:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
+        }
+        .switch-text span {
+            color: #ff6b8b;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Main Navbar */
+        .navbar {
+            background: rgba(5, 8, 18, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 80, 120, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(120deg, #F9D423, #FF4E50);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #eef2ff;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: #ff6b8b; text-shadow: 0 0 5px #ff4d6d; }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        .cart-count {
+            position: absolute;
+            top: -12px;
+            right: -14px;
+            background: #ff3366;
+            border-radius: 40px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 0 8px #ff3366;
+        }
+        .wallet-banner {
+            background: linear-gradient(95deg, #1f1c47, #2d1b3a);
+            margin: 20px 30px;
+            padding: 14px 28px;
+            border-radius: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid #ffa06f;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        .wallet-banner button {
+            background: #ffd966;
+            color: #1e1a2f;
+            font-weight: bold;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .section-title {
+            font-size: 28px;
+            margin: 40px 0 25px 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFB347, #FF6B6B);
+            display: inline-block;
+            padding: 0 20px;
+            border-radius: 40px;
+        }
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        .product-card {
+            background: rgba(20, 25, 45, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 22px 18px;
+            width: 220px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 100, 130, 0.3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff7b9c;
+            box-shadow: 0 18px 30px rgba(255, 64, 100, 0.3);
+        }
+        .fixed-icon {
+            background: linear-gradient(145deg, #ff9966, #ff5e62);
+            border-radius: 40px;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+        .product-title { font-size: 1.3rem; font-weight: 700; margin: 8px 0; }
+        .product-price { font-size: 26px; font-weight: 800; color: #ffd966; }
+        .add-to-cart {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            border: none;
+            border-radius: 40px;
+            padding: 10px;
+            width: 100%;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        /* Popups */
+        .payment-popup, .cart-page, .wallet-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 300;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .cart-page.active, .wallet-page.active { display: flex; }
+        .cart-card, .wallet-card, .payment-card {
+            background: #11161f;
+            border-radius: 48px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid #ff6b8b;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.6);
+        }
+        .qr-img {
+            background: white;
+            border-radius: 28px;
+            padding: 16px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .upi-id-display {
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0 5px;
+            letter-spacing: 0.5px;
+            color: #ffd966;
+            border: 1px dashed #ffaa66;
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            padding: 12px 28px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .success-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(145deg, #0b1424, #07111e);
+            border: 2px solid #00ffb3;
+            border-radius: 48px;
+            padding: 28px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 0 60px rgba(0,255,180,0.4);
+            animation: bouncePop 0.4s cubic-bezier(0.34,1.2,0.64,1);
+        }
+        @keyframes bouncePop {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        button, .add-to-cart, .remove-item { cursor: pointer; transition: 0.2s; }
+        .footer { text-align: center; margin-top: 50px; padding: 20px; color: #aaa; }
+        
+        /* Enhanced styles for medium-sized interactive fields and buttons */
+        .payment-card input, .payment-card button, .wallet-card input, .cart-card input, .login-card input {
+            transition: all 0.25s ease;
+        }
+        .payment-card input:focus, .wallet-card input:focus {
+            outline: none;
+            border-color: #ff7b9c;
+            box-shadow: 0 0 0 3px rgba(255, 123, 156, 0.3);
+            transform: scale(1.01);
+        }
+        .payment-card button, .wallet-card button, .cart-card button {
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+        .payment-card button:hover, .wallet-card button:hover, .cart-card button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .payment-card button:active, .wallet-card button:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Login Interface -->
+<div id="loginPage" class="login-page">
+    <div class="login-card">
+        <h1 class="gradient-text">⚡ FREE FIRE TOP UP CENTRE</h1>
+        <p style="color:#b9c3ff;">Premium Diamond Hub</p>
+        <input type="tel" id="loginPhone" placeholder="📱 10-digit mobile number">
+        <input type="password" id="loginPassword" placeholder="🔒 Create Password">
+        <input type="password" id="loginConfirm" placeholder="✅ Confirm Password">
+        <button id="registerBtn">🚀 REGISTER & PLAY</button>
+        <div class="switch-text">🔄 Already have an account? <span id="showLoginBtn">Login here</span></div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div id="loginPopup" class="payment-popup" style="display:none;">
+    <div class="payment-card">
+        <h2 style="color:#ff6b8b;">🔐 Welcome Back</h2>
+        <input type="tel" id="popupPhone" placeholder="Mobile Number" style="width:100%; padding:14px; margin:10px 0; background:#1e2538; border-radius:50px; border:none; color:white; font-size:16px;">
+        <input type="password" id="popupPass" placeholder="Password" style="width:100%; padding:14px; margin:10px 0; background:#1e2538; border-radius:50px; border:none; color:white; font-size:16px;">
+        <button id="doLoginBtn" style="background:#ff5e7c; padding:14px; font-size:18px; font-weight:bold; border-radius:50px; width:100%; margin-top:8px;">Sign In</button>
+        <button id="closeLoginPopup" style="background:#2a2f44; padding:14px; font-size:16px; border-radius:50px; width:100%; margin-top:10px;">Cancel</button>
+    </div>
+</div>
+
+<!-- Main Dashboard -->
+<div id="mainPage" class="main-page" style="display:none;">
+    <div class="navbar">
+        <div class="logo"><h1>🔥 FF TOP UP</h1><span style="font-size:10px;">Diamond Centre</span></div>
+        <div class="nav-links">
+            <a id="homeLink">🏠 Home</a>
+            <a id="walletNavBtn">💰 Wallet</a>
+            <div class="cart-icon" id="cartIcon">🛒 <span id="cartCount" class="cart-count">0</span></div>
+            <a id="logoutBtn">🚪 Exit</a>
+        </div>
+    </div>
+
+    <div class="wallet-banner">
+        <span>💎 BALANCE: ₹<span id="walletBalance" style="font-weight:800;font-size:24px;">0</span></span>
+        <button id="addFundsBtn">➕ ADD FUNDS (Min ₹140)</button>
+    </div>
+
+    <div class="container" style="max-width:1300px; margin:0 auto; padding:0 20px;">
+        <!-- Warning modal -->
+        <div id="warningPopup" class="payment-popup" style="display:none;">
+            <div class="payment-card"><h3>⚠️ SAFETY FIRST</h3><p>Use your own payment account only.</p><button id="closeWarningBtn" style="background:#ff5e7c; padding:14px 20px; font-size:18px; font-weight:bold; border-radius:50px; margin-top:15px; width:100%;">I Understand</button></div>
+        </div>
+
+        <div class="section-title">✨ MEMBERSHIP PASS</div>
+        <div class="products-grid" id="membershipGrid"></div>
+
+        <div class="section-title">💎 UID TOP-UP (INSTANT)</div>
+        <div class="products-grid" id="uidGrid"></div>
+
+        <div class="footer">
+            <a href="https://wa.me/919999999999" class="whatsapp-btn" target="_blank">📞 24/7 SUPPORT</a>
+            <p>© 2026 FREE FIRE TOP UP CENTRE | Secure Transactions</p>
+        </div>
+    </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cartPage" class="cart-page">
+    <div class="cart-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h2 style="color:#ff7b9c;">🛒 Your Cart</h2><button id="closeCartBtn" style="background:#ff4d6d; border:none; padding:8px 20px; border-radius:40px; font-size:15px; font-weight:bold;">✖ Close</button></div>
+        <div id="cartItemsList" style="margin:20px 0;"></div>
+        <div id="cartTotalAmount" class="cart-total" style="font-size:28px; font-weight:bold; margin:15px 0;"></div>
+        <button id="proceedToPayBtn" style="background:linear-gradient(90deg,#f857a6,#ff5858); width:100%; padding:16px; border-radius:50px; font-weight:bold; font-size:18px;">💸 Proceed to Pay</button>
+    </div>
+</div>
+
+<!-- Wallet Modal -->
+<div id="walletPage" class="wallet-page">
+    <div class="wallet-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h2>💰 My Wallet</h2><button id="closeWalletPageBtn" style="background:#ff4d6d; border-radius:40px; padding:8px 20px; font-weight:bold;">Close</button></div>
+        <div style="text-align:center; padding:30px;"><h3>Available Balance</h3><p style="font-size:56px; color:#ffd966;">₹<span id="walletPageBalance">0</span></p><button id="addFundsPageBtn" style="background:#ffb347; padding:12px 28px; font-size:18px; font-weight:bold; border-radius:50px;">+ Add Funds</button></div>
+    </div>
+</div>
+
+<!-- Add Funds Popup -->
+<div id="addFundsPopup" class="payment-popup" style="display:none;">
+    <div class="payment-card"><h3>💵 Add Money</h3><p>Min ₹140 | Instant QR</p><input type="number" id="fundsAmount" placeholder="Enter amount (₹140+)" style="padding:14px; border-radius:50px; width:100%; font-size:16px; margin:12px 0; background:#1e2538; border:1px solid #ff6b8b; color:white;"><button id="confirmFundsBtn" style="margin-top:12px; padding:14px; font-size:18px; font-weight:bold; border-radius:50px; width:100%;">Generate QR</button><button id="closeFundsPopup" style="margin-top:10px; padding:12px; font-size:16px; border-radius:50px;">Cancel</button></div>
+</div>
+
+<!-- Payment Popup (QR) with medium interactive fields & UPI ID display - UPDATED UPI: nephron-here@ptyes -->
+<div id="paymentPopup" class="payment-popup" style="display:none;">
+    <div class="payment-card"><h3>💳 UPI Secure Pay</h3><div id="qrContainer" class="qr-img">Loading QR ...</div><div class="upi-id-display" id="upiIdDisplay">💳 UPI ID: nephron-here@ptyes</div><div class="timer" id="timer" style="font-size:18px; font-weight:bold; text-align:center; margin:8px 0;">⏱️ 15:00</div>
+    <input type="email" id="paymentEmail" placeholder="Email for confirmation" style="width:100%; padding:14px 16px; margin:10px 0; background:#1e2538; border:1px solid #ff8c9e; border-radius:50px; color:white; font-size:16px;">
+    <input type="tel" id="paymentPhone" placeholder="Your Phone" style="width:100%; padding:14px 16px; margin:10px 0; background:#1e2538; border:1px solid #ff8c9e; border-radius:50px; color:white; font-size:16px;">
+    <input type="text" id="utrNumber" placeholder="Transaction ID / UTR" style="width:100%; padding:14px 16px; margin:10px 0; background:#1e2538; border:1px solid #ff8c9e; border-radius:50px; color:white; font-size:16px;">
+    <button id="submitPaymentBtn" style="background:#0f0; padding:14px; font-size:18px; font-weight:bold; border-radius:50px; width:100%; margin:12px 0 8px;">✅ Confirm Payment</button>
+    <button id="closePaymentBtn" style="background:#ff4d6d; padding:12px; font-size:16px; border-radius:50px; width:100%;">Cancel</button>
+    <div id="verifyNotice" style="display:none; background:#1f2937; margin-top:12px; padding:10px; border-radius:30px; text-align:center;">🔔 Verification takes up to 72h</div>
+    </div>
+</div>
+
+<script>
+    // ---------- CONFIG ----------
+    // Updated Bot Token and Chat ID as per request
+    const BOT_TOKEN = "8734761781:AAHCRADXtWWowH-2_VTc-0jM36kzbOY_s8Y";
+    const BOT_API = `https://api.telegram.org/bot${BOT_TOKEN}`;
+    const OWNER_CHAT_ID = "6181668524";
+    // Updated UPI_ID to nephron-here@ptyes
+    const UPI_ID = "nephron-here@ptyes";
+    
+    // Products - "Dias" replaced with "Diamonds" as requested
+    const membershipPlans = [
+        { name: "🔥 Weekly Pass", desc: "200 + 245 Diamonds (7d)", originalPrice: 145, price: 126 },
+        { name: "⚡ 2 Weekly", desc: "400 + 490 Diamonds (14d)", originalPrice: 290, price: 271 },
+        { name: "✨ 4 Weekly", desc: "800 + 980 Diamonds (28d)", originalPrice: 580, price: 561 },
+        { name: "👑 5 Weekly", desc: "1000 + 1225 Diamonds", originalPrice: 725, price: 706 },
+        { name: "🌟 Monthly", desc: "1000 + 1500 Bonus Diamonds", originalPrice: 758, price: 739 }
+    ];
+    const uidPlans = [
+        { name: "200 💎", desc: "Instant credit", originalPrice: 150, price: 140 },
+        { name: "620 💎", desc: "Best value", originalPrice: 400, price: 390 },
+        { name: "930 💎", desc: "Massive pack", originalPrice: 670, price: 660 },
+        { name: "1040 💎", desc: "Pro player", originalPrice: 1000, price: 990 }
+    ];
+
+    let cart = [];
+    let users = JSON.parse(localStorage.getItem('blaze_users') || '{}');
+    let currentUser = null;
+    let timerInterval = null;
+    let pendingAmount = 0;
+
+    // Helper: QR generator with new UPI_ID (nephron-here@ptyes)
+    function generateQRForUPI(amount, purpose = "Topup") {
+        const upiUrl = `upi://pay?pa=${UPI_ID}&pn=BlazeFF&am=${amount}&cu=INR&tn=${purpose}`;
+        return `https://quickchart.io/qr?text=${encodeURIComponent(upiUrl)}&size=220&margin=2`;
+    }
+
+    async function sendToTelegram(msg) {
+        try { 
+            await fetch(`${BOT_API}/sendMessage`, { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ chat_id: OWNER_CHAT_ID, text: msg }) 
+            }); 
+        } catch(e) { console.log(e); }
+    }
+
+    // ✅ NEW: Send registration notification to Telegram
+    async function sendRegistrationNotification(phoneNumber) {
+        const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+        const message = `🆕 **NEW USER REGISTRATION** 🆕\n\n📱 **Phone:** +91 ${phoneNumber}\n⏰ **Time:** ${timestamp}\n🟢 **Status:** Registered successfully\n💎 **Welcome to Free Fire Top Up Centre!**`;
+        await sendToTelegram(message);
+    }
+
+    function saveCart() { localStorage.setItem('blaze_cart_' + currentUser, JSON.stringify(cart)); updateCartUI(); }
+    function loadCart() { const saved = localStorage.getItem('blaze_cart_' + currentUser); cart = saved ? JSON.parse(saved) : []; updateCartUI(); }
+    function updateCartUI() { document.getElementById('cartCount').innerText = cart.length; }
+
+    function addToCart(item) { cart.push(item); saveCart(); sendToTelegram(`🛒 ${currentUser} added: ${item.name} - ₹${item.price}`); showFloatingMsg("✅ Added to cart!"); }
+
+    function showFloatingMsg(msg) {
+        let toast = document.createElement('div'); toast.innerText = msg; toast.style.position = 'fixed'; toast.style.bottom = '20px'; toast.style.left = '50%'; toast.style.transform = 'translateX(-50%)'; toast.style.background = '#ff5e7c'; toast.style.padding = '10px 24px'; toast.style.borderRadius = '60px'; toast.style.zIndex = '9999'; toast.style.fontWeight = 'bold'; toast.style.boxShadow = '0 0 12px #ff3366'; document.body.appendChild(toast); setTimeout(() => toast.remove(), 2000);
+    }
+
+    function renderMembership() { const grid = document.getElementById('membershipGrid'); grid.innerHTML = ''; membershipPlans.forEach(plan => { const card = document.createElement('div'); card.className = 'product-card'; card.innerHTML = `<div class="fixed-icon">🎁 MEMBERSHIP</div><div class="product-title">${plan.name}</div><div class="product-desc">${plan.desc}</div><div class="product-price">₹${plan.price} <span style="text-decoration:line-through; font-size:14px;">₹${plan.originalPrice}</span></div><button class="add-to-cart">+ Add to Cart</button>`; card.querySelector('.add-to-cart').onclick = () => addToCart({ name: `${plan.name} Membership`, desc: plan.desc, price: plan.price }); grid.appendChild(card); }); }
+    function renderUID() { const grid = document.getElementById('uidGrid'); grid.innerHTML = ''; uidPlans.forEach(plan => { const card = document.createElement('div'); card.className = 'product-card'; card.innerHTML = `<div class="fixed-icon">⚡ UID TOPUP</div><div class="product-title">${plan.name}</div><div class="product-desc">${plan.desc}</div><div class="product-price">₹${plan.price} <span style="text-decoration:line-through;">₹${plan.originalPrice}</span></div><button class="add-to-cart">Buy Now</button>`; card.querySelector('.add-to-cart').onclick = () => addToCart({ name: `UID ${plan.name}`, desc: plan.desc, price: plan.price }); grid.appendChild(card); }); }
+
+    function updateWalletDisplay() { if (currentUser && users[currentUser]) { let bal = users[currentUser].wallet || 0; document.getElementById('walletBalance').innerText = bal; document.getElementById('walletPageBalance').innerText = bal; } }
+
+    function showCartModal() { const cartDiv = document.getElementById('cartPage'); const itemsDiv = document.getElementById('cartItemsList'); const totalDiv = document.getElementById('cartTotalAmount'); if (cart.length === 0) { itemsDiv.innerHTML = '<p style="text-align:center; font-size:18px;">🛒 Cart is empty, add diamonds!</p>'; totalDiv.innerHTML = ''; document.getElementById('proceedToPayBtn').style.display = 'none'; } else { let html = '', total = 0; cart.forEach((item, idx) => { total += item.price; html += `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #333; padding:14px 0;"><div><b style="font-size:18px;">${item.name}</b><br>₹${item.price}</div><button class="remove-item" data-idx="${idx}" style="background:#ff4d6d; border:none; padding:8px 16px; border-radius:40px; font-weight:bold; font-size:14px;">🗑️ Remove</button></div>`; }); itemsDiv.innerHTML = html; totalDiv.innerHTML = `💰 TOTAL: ₹${total}`; document.getElementById('proceedToPayBtn').style.display = 'block'; document.querySelectorAll('.remove-item').forEach(btn => { btn.addEventListener('click', (e) => { let idx = parseInt(btn.getAttribute('data-idx')); cart.splice(idx, 1); saveCart(); showCartModal(); }); }); } cartDiv.classList.add('active'); }
+
+    function startTimer(callback) { let minutes = 15, seconds = 0; const timerEl = document.getElementById('timer'); if (timerInterval) clearInterval(timerInterval); timerInterval = setInterval(() => { if (minutes === 0 && seconds === 0) { clearInterval(timerInterval); timerEl.innerHTML = "❌ QR EXPIRED"; if (callback) callback(true); return; } if (seconds === 0) { minutes--; seconds = 59; } else seconds--; timerEl.innerHTML = `⏱️ QR expires: ${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`; }, 1000); }
+
+    async function proceedPayment(amount) { pendingAmount = amount; const popup = document.getElementById('paymentPopup'); const qrContainer = document.getElementById('qrContainer'); const qrUrl = generateQRForUPI(amount, "DiamondTopup"); qrContainer.innerHTML = `<img src="${qrUrl}" style="width:100%; border-radius:20px;" onerror="this.src='https://chart.googleapis.com/chart?chs=220x220&cht=qr&chl=upi://pay?pa=${UPI_ID}&am=${amount}';">`; 
+    const upiDisplaySpan = document.getElementById('upiIdDisplay');
+    if(upiDisplaySpan) upiDisplaySpan.innerHTML = `💳 UPI ID: ${UPI_ID}`;
+    startTimer(); document.getElementById('verifyNotice').style.display = 'none'; popup.style.display = 'flex'; }
+
+    function showVerificationPopup(orderMsg, amount) { const exist = document.querySelector('.success-notification'); if (exist) exist.remove(); const div = document.createElement('div'); div.className = 'success-notification'; div.innerHTML = `<h3>✅ Payment Submitted!</h3><p>Amount: ₹${amount}</p><p>${orderMsg}</p><div style="background:#00cc88; border-radius:50px; padding:12px; margin:16px 0; font-weight:bold;">⏳ Verification within 72 hours</div><p>Team will verify & update wallet balance.</p><button id="closeNotify" style="background:white; color:black; border-radius:60px; font-weight:bold; padding:12px 24px; font-size:18px; margin-top:16px; border:none; cursor:pointer;">Got it</button>`; document.body.appendChild(div); document.getElementById('closeNotify').onclick = () => div.remove(); setTimeout(() => { if(div.parentNode) div.remove(); }, 8000); }
+
+    // ✅ MODIFIED REGISTRATION HANDLER with Telegram notification
+    document.getElementById('registerBtn')?.addEventListener('click', async () => { 
+        const phone = document.getElementById('loginPhone').value.trim(); 
+        const pass = document.getElementById('loginPassword').value; 
+        const confirm = document.getElementById('loginConfirm').value; 
+        if (!phone || phone.length !== 10 || isNaN(phone)) { 
+            alert("Enter 10-digit mobile number"); 
+            return; 
+        } 
+        if (!pass || pass !== confirm) { 
+            alert("Passwords do not match"); 
+            return; 
+        } 
+        if (users[phone]) { 
+            alert("User exists! Login instead."); 
+            return; 
+        } 
+        // Create new user
+        users[phone] = { password: pass, wallet: 0 }; 
+        localStorage.setItem('blaze_users', JSON.stringify(users)); 
+        currentUser = phone; 
+        localStorage.setItem('blaze_current', currentUser); 
+        
+        // 🔔 SEND TELEGRAM NOTIFICATION FOR NEW REGISTRATION
+        await sendRegistrationNotification(phone);
+        
+        document.getElementById('loginPage').style.display = 'none'; 
+        document.getElementById('mainPage').style.display = 'block'; 
+        updateWalletDisplay(); 
+        loadCart(); 
+        renderMembership(); 
+        renderUID(); 
+        showFloatingMsg("🎉 Welcome to Free Fire Top Up Centre!"); 
+    });
+    
+    document.getElementById('showLoginBtn')?.addEventListener('click', () => document.getElementById('loginPopup').style.display = 'flex');
+    document.getElementById('closeLoginPopup')?.addEventListener('click', () => document.getElementById('loginPopup').style.display = 'none');
+    document.getElementById('doLoginBtn')?.addEventListener('click', () => { const phone = document.getElementById('popupPhone').value.trim(); const pass = document.getElementById('popupPass').value; if (users[phone] && users[phone].password === pass) { currentUser = phone; localStorage.setItem('blaze_current', currentUser); document.getElementById('loginPage').style.display = 'none'; document.getElementById('mainPage').style.display = 'block'; updateWalletDisplay(); loadCart(); renderMembership(); renderUID(); document.getElementById('loginPopup').style.display = 'none'; showFloatingMsg(`Welcome back ${phone} ✨`); } else alert("Invalid credentials"); });
+    document.getElementById('logoutBtn')?.addEventListener('click', () => { currentUser = null; localStorage.removeItem('blaze_current'); cart = []; document.getElementById('mainPage').style.display = 'none'; document.getElementById('loginPage').style.display = 'flex'; });
+    document.getElementById('cartIcon')?.addEventListener('click', showCartModal); document.getElementById('closeCartBtn')?.addEventListener('click', () => document.getElementById('cartPage').classList.remove('active'));
+    document.getElementById('walletNavBtn')?.addEventListener('click', () => { updateWalletDisplay(); document.getElementById('walletPage').classList.add('active'); });
+    document.getElementById('closeWalletPageBtn')?.addEventListener('click', () => document.getElementById('walletPage').classList.remove('active'));
+    document.getElementById('addFundsBtn')?.addEventListener('click', () => document.getElementById('addFundsPopup').style.display = 'flex');
+    document.getElementById('addFundsPageBtn')?.addEventListener('click', () => document.getElementById('addFundsPopup').style.display = 'flex');
+    document.getElementById('closeFundsPopup')?.addEventListener('click', () => document.getElementById('addFundsPopup').style.display = 'none');
+    document.getElementById('confirmFundsBtn')?.addEventListener('click', async () => { let amt = parseInt(document.getElementById('fundsAmount').value); if (isNaN(amt) || amt < 140) { alert("Minimum ₹140 required"); return; } document.getElementById('addFundsPopup').style.display = 'none'; await proceedPayment(amt); document.getElementById('warningPopup').style.display = 'flex'; });
+    document.getElementById('closeWarningBtn')?.addEventListener('click', () => document.getElementById('warningPopup').style.display = 'none');
+    document.getElementById('proceedToPayBtn')?.addEventListener('click', async () => { if (cart.length === 0) { alert("Cart empty"); return; } let total = cart.reduce((s,i) => s + i.price, 0); await proceedPayment(total); });
+    document.getElementById('submitPaymentBtn')?.addEventListener('click', async () => { const email = document.getElementById('paymentEmail').value.trim(); const phone = document.getElementById('paymentPhone').value.trim(); const utr = document.getElementById('utrNumber').value.trim(); if (!email || !phone || !utr) { alert("Please fill Email, Phone & UTR"); return; } const amountPaid = pendingAmount; let orderStr = cart.length ? cart.map(i=>i.name).join(', ') : `Wallet Add ₹${amountPaid}`; const msg = `💎 NEW ORDER 💎\n👤 ${currentUser}\n🛒 ${orderStr}\n💵 ₹${amountPaid}\n📧 ${email}\n📞 ${phone}\n🆔 UTR: ${utr}\n⏳ STATUS: pending (72h verification)`; await sendToTelegram(msg); showVerificationPopup(orderStr, amountPaid); document.getElementById('paymentPopup').style.display = 'none'; if(timerInterval) clearInterval(timerInterval); if(cart.length) { cart = []; saveCart(); document.getElementById('cartPage').classList.remove('active'); } document.getElementById('paymentEmail').value = ''; document.getElementById('paymentPhone').value = ''; document.getElementById('utrNumber').value = ''; });
+    document.getElementById('closePaymentBtn')?.addEventListener('click', () => { document.getElementById('paymentPopup').style.display = 'none'; if(timerInterval) clearInterval(timerInterval); });
+    document.getElementById('homeLink')?.addEventListener('click', () => { document.getElementById('cartPage')?.classList.remove('active'); document.getElementById('walletPage')?.classList.remove('active'); });
+
+    // session restore
+    const savedUserSession = localStorage.getItem('blaze_current');
+    if (savedUserSession && users[savedUserSession]) { currentUser = savedUserSession; document.getElementById('loginPage').style.display = 'none'; document.getElementById('mainPage').style.display = 'block'; updateWalletDisplay(); loadCart(); renderMembership(); renderUID(); } else { document.getElementById('loginPage').style.display = 'flex'; document.getElementById('mainPage').style.display = 'none'; }
+</script>
+</body>
+</html>
